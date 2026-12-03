@@ -5,7 +5,7 @@ export const Route = createFileRoute("/disclaimer")({
   head: () =>
     pageHead(
       "Giới hạn dịch vụ giáo dục",
-      "Giáo dục kỹ năng sống không thay thế chẩn đoán, điều trị hoặc trị liệu tâm lý.",
+      "Phạm vi dịch vụ giáo dục, trách nhiệm của người học và nguồn hỗ trợ tâm lý, y tế khẩn cấp tại Việt Nam.",
     ),
   component: DisclaimerPage,
 });

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, LifeBuoy, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { clusters, lifeGroups } from "@/lib/site-content";
+import { clusters, disclaimerContent, lifeGroups, supportContacts } from "@/lib/site-content";
 import { useLanguage } from "./language";
 import {
   PageIntro,
@@ -487,45 +487,79 @@ export function ContactPage() {
   );
 }
 export function DisclaimerPage() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+  const content = disclaimerContent[language];
   return (
     <>
       <PageIntro
         label={t("Giới hạn dịch vụ giáo dục", "Educational disclaimer")}
-        title={t(
-          "Giáo dục, không phải chẩn đoán hay trị liệu.",
-          "Education, not diagnosis or therapy.",
-        )}
-        description={t(
-          "Tính minh bạch, quyền tự chủ và ranh giới cá nhân là nền tảng cho hành trình học tập.",
-          "Transparency, autonomy and personal boundaries are foundations for learning.",
-        )}
+        title={content.title}
+        description={content.subtitle}
       />
       <ContentSection>
-        <div className="reading">
-          <h2>{t("Phạm vi giáo dục", "Educational scope")}</h2>
-          <p>
-            {t(
-              "Nội dung và định hướng chương trình của Life Skills & Human Development Education phục vụ học tập và phát triển năng lực. Không thay thế chẩn đoán, điều trị hoặc hỗ trợ từ chuyên gia sức khỏe phù hợp.",
-              "Content and program directions from Life Skills & Human Development Education support learning and competency development. They do not replace diagnosis, treatment or assistance from qualified health professionals.",
-            )}
+        <div className="reading mx-auto">
+          <p>{content.introduction}</p>
+          {content.sections.map((section) => (
+            <section key={section.title} className="mt-10">
+              <h2>{section.title}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              {section.items.length > 0 && (
+                <ul className="list-disc pl-5 space-y-5 text-muted-foreground">
+                  {section.items.map((item) => (
+                    <li key={item.title}>
+                      <strong className="text-foreground font-semibold">{item.title}: </strong>
+                      {item.body}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+          <p className="section-footnote">
+            <time dateTime="2026-12">{content.updated}</time>
           </p>
-          <h2>{t("Tôn trọng người học", "Respect for learners")}</h2>
-          <p>
-            {t(
-              "Không gán nhãn bản chất con người. Không yêu cầu tiết lộ sang chấn, thông tin riêng tư hoặc trải nghiệm nhạy cảm. Tôn trọng quyền tự chọn, khác biệt và giới hạn cá nhân.",
-              "No labels are assigned to a person’s essence. Disclosure of trauma, private information or sensitive experiences is not required. Choice, differences and personal boundaries are respected.",
-            )}
-          </p>
-          <h2>{t("Trạng thái nội dung", "Content status")}</h2>
-          <p>
-            {t(
-              "Khung Human Development đang phát triển; không được trình bày như hệ thống chẩn đoán hoặc khung đã được kiểm định khoa học. Chương trình, chính sách đăng ký và quyền riêng tư cần được phê duyệt trước khi mở đăng ký.",
-              "The Human Development framework is in development; it is not presented as a diagnostic system or a scientifically validated framework. Programs, enrollment terms and privacy policies require approval before registration opens.",
-            )}
+          <p className="mt-6">
+            {content.contactBefore}{" "}
+            <Link to="/contact" className="text-primary underline underline-offset-4">
+              {content.contactLabel}
+            </Link>{" "}
+            {content.contactAfter}
           </p>
         </div>
       </ContentSection>
+      <section
+        className="bg-secondary border-y border-border py-12 md:py-16"
+        aria-labelledby="support-title"
+      >
+        <div className="container">
+          <div className="reading mx-auto">
+            <LifeBuoy className="text-accent mb-5" size={28} aria-hidden="true" />
+            <h2 id="support-title">{content.supportTitle}</h2>
+            <p>{content.supportIntroduction}</p>
+            <ul className="divide-y divide-border">
+              {supportContacts.map((contact) => (
+                <li
+                  key={contact.phone}
+                  className="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                >
+                  <span className="text-sm text-foreground">{contact[language]}</span>
+                  <a
+                    href={`tel:${contact.phone}`}
+                    className="text-link text-primary shrink-0 self-start sm:self-center"
+                    aria-label={`${t("Gọi", "Call")} ${contact.display}`}
+                  >
+                    <Phone size={14} aria-hidden="true" />
+                    <span className="whitespace-nowrap">{contact.display}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 font-medium text-foreground">{content.supportClosing}</p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

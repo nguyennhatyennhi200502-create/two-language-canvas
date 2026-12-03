@@ -1,5 +1,179 @@
 export type Language = "vi" | "en";
 export const brand = "Life Skills & Human Development Education";
+type DisclaimerCopy = {
+  title: string;
+  subtitle: string;
+  introduction: string;
+  sections: { title: string; paragraphs: string[]; items: { title: string; body: string }[] }[];
+  updated: string;
+  contactBefore: string;
+  contactLabel: string;
+  contactAfter: string;
+  supportTitle: string;
+  supportIntroduction: string;
+  supportClosing: string;
+};
+export const disclaimerContent: Record<Language, DisclaimerCopy> = {
+  vi: {
+    title: "GIỚI HẠN DỊCH VỤ GIÁO DỤC",
+    subtitle: "Minh bạch về vai trò của chúng tôi để bảo vệ an toàn và quyền lợi của bạn.",
+    introduction:
+      "Tại Life Skills & Human Development Education, chúng tôi cam kết đồng hành cùng bạn trên hành trình thấu hiểu bản thân và phát triển năng lực sống. Để sự hợp tác này diễn ra hiệu quả và an toàn nhất, chúng tôi xin làm rõ phạm vi hỗ trợ của các chương trình giáo dục tại đây:",
+    sections: [
+      {
+        title: "1. Chúng tôi LÀ AI và cung cấp điều gì?",
+        paragraphs: [],
+        items: [
+          {
+            title: "Định hướng giáo dục & khai phóng năng lực",
+            body: "Các khóa học, hội thảo và tài liệu của chúng tôi tập trung vào việc cung cấp kiến thức, công cụ tư duy và kỹ năng thực hành giúp bạn tự nhận thức, quản lý cảm xúc, giao tiếp hiệu quả và làm chủ cuộc sống.",
+          },
+          {
+            title: "Không gian học tập chủ động",
+            body: "Chúng tôi đóng vai trò là người gợi mở, cung cấp khung phương pháp và đồng hành. Kết quả của quá trình phát triển phụ thuộc vào sự trải nghiệm, chiêm nghiệm và thực hành của chính bạn.",
+          },
+        ],
+      },
+      {
+        title: "2. Những gì KHÔNG thuộc phạm vi dịch vụ của chúng tôi",
+        paragraphs: [
+          "Để đảm bảo tính chuẩn xác về chuyên môn, các hoạt động tại Life Skills & Human Development Education không phải là và không thay thế cho:",
+        ],
+        items: [
+          {
+            title: "Trị liệu tâm lý lâm sàng hoặc chăm sóc y tế",
+            body: "Chúng tôi không thực hiện chẩn đoán, điều trị các rối loạn tâm thần, trầm cảm, lo âu mức độ nặng hay các vấn đề sức khỏe thể chất.",
+          },
+          {
+            title: "Tư vấn pháp lý hoặc tài chính chuyên sâu",
+            body: "Các nội dung chia sẻ về ra quyết định hay quản trị cuộc sống mang tính định hướng tư duy, không thay thế lời khuyên từ luật sư, chuyên gia tài chính hoặc các cơ quan chức năng.",
+          },
+          {
+            title: 'Giải pháp "chữa lành tức thì" hay cam kết kết quả rập khuôn',
+            body: 'Chúng tôi không đưa ra lời khuyên áp đặt ("bạn phải làm gì") và không cam kết những thay đổi thần tốc thiếu cơ sở thực tế.',
+          },
+        ],
+      },
+      {
+        title: "3. Khi nào bạn nên tìm kiếm sự hỗ trợ chuyên biệt khác?",
+        paragraphs: [
+          "Nếu bạn đang trải qua những khủng hoảng tâm lý nghiêm trọng, có sang chấn tâm lý sâu sắc, hoặc có ý định tự làm hại bản thân, các khóa học kỹ năng sống sẽ không đủ để đáp ứng nhu cầu của bạn lúc này.",
+          "Chúng tôi khuyến khích bạn liên hệ trực tiếp với bác sĩ chuyên khoa tâm thần, nhà trị liệu tâm lý lâm sàng hoặc các đường dây nóng hỗ trợ sức khỏe tâm thần tại địa phương để nhận được sự can thiệp y tế kịp thời và phù hợp nhất.",
+        ],
+        items: [],
+      },
+      {
+        title: "4. Trách nhiệm và sự tự chủ của người học",
+        paragraphs: [
+          'Đúng với triết lý "Tự chủ thay vì chỉ tuân theo", bạn hoàn toàn chịu trách nhiệm đối với sức khỏe tinh thần, các quyết định cá nhân và hành động của mình trước, trong và sau khi tham gia các chương trình học của chúng tôi.',
+        ],
+        items: [],
+      },
+    ],
+    updated: "Cập nhật lần cuối: Tháng 12/2026",
+    contactBefore:
+      "Nếu bạn có bất kỳ thắc mắc nào về mức độ phù hợp của khóa học với tình trạng hiện tại của bản thân, vui lòng liên hệ với đội ngũ của chúng tôi qua trang",
+    contactLabel: "Liên hệ",
+    contactAfter: "để được trao đổi trước khi đăng ký.",
+    supportTitle: "Nguồn hỗ trợ tâm lý & y tế khẩn cấp tại Việt Nam",
+    supportIntroduction:
+      "Nếu bạn hoặc người thân đang rơi vào khủng hoảng tinh thần nghiêm trọng hoặc cần sự can thiệp y tế kịp thời, xin đừng ngần ngại liên hệ các đơn vị chuyên môn uy tín dưới đây:",
+    supportClosing:
+      "Bạn không đơn độc. Luôn có những chuyên gia sẵn sàng lắng nghe và đồng hành cùng bạn.",
+  },
+  en: {
+    title: "EDUCATIONAL SERVICE BOUNDARIES",
+    subtitle: "Transparency about our role to protect your safety and rights.",
+    introduction:
+      "At Life Skills & Human Development Education, we are committed to accompanying you on your journey of self-understanding and developing life capabilities. To make this collaboration as effective and safe as possible, we clarify the scope of support provided by our educational programs:",
+    sections: [
+      {
+        title: "1. WHO are we, and what do we provide?",
+        paragraphs: [],
+        items: [
+          {
+            title: "Educational guidance & unlocking capabilities",
+            body: "Our courses, workshops and materials focus on knowledge, thinking tools and practical skills to help you develop self-awareness, manage emotions, communicate effectively and take charge of your life.",
+          },
+          {
+            title: "An active learning environment",
+            body: "Our role is to prompt exploration, provide a methodological framework and accompany you. Development outcomes depend on your own experiences, reflection and practice.",
+          },
+        ],
+      },
+      {
+        title: "2. What is NOT within the scope of our services",
+        paragraphs: [
+          "To maintain professional clarity, activities at Life Skills & Human Development Education are not, and do not replace:",
+        ],
+        items: [
+          {
+            title: "Clinical psychological therapy or medical care",
+            body: "We do not diagnose or treat mental disorders, depression, severe anxiety or physical health conditions.",
+          },
+          {
+            title: "Specialist legal or financial advice",
+            body: "Content about decision-making or life management offers thinking guidance and does not replace advice from lawyers, financial professionals or relevant authorities.",
+          },
+          {
+            title: '"Instant healing" solutions or guarantees of uniform outcomes',
+            body: 'We do not give prescriptive advice ("what you must do") or promise rapid changes without a realistic basis.',
+          },
+        ],
+      },
+      {
+        title: "3. When should you seek other specialist support?",
+        paragraphs: [
+          "If you are experiencing a serious psychological crisis, deep psychological trauma or thoughts of harming yourself, life skills courses will not be sufficient to meet your needs at this time.",
+          "We encourage you to contact a psychiatrist, a clinical psychological therapist or local mental health support hotlines directly to receive timely and appropriate medical intervention.",
+        ],
+        items: [],
+      },
+      {
+        title: "4. Learner responsibility and autonomy",
+        paragraphs: [
+          'In line with the philosophy of "Autonomy before Conformity", you are fully responsible for your mental health, personal decisions and actions before, during and after participating in our learning programs.',
+        ],
+        items: [],
+      },
+    ],
+    updated: "Last updated: December 2026",
+    contactBefore:
+      "If you have any questions about whether a course is suitable for your current circumstances, please reach our team through the",
+    contactLabel: "Contact",
+    contactAfter: "page to discuss your situation before enrolling.",
+    supportTitle: "Psychological support & emergency medical resources in Vietnam",
+    supportIntroduction:
+      "If you or a loved one is experiencing a serious mental health crisis or needs timely medical intervention, please do not hesitate to contact the specialist services below:",
+    supportClosing: "You are not alone. There are professionals ready to listen and support you.",
+  },
+};
+export const supportContacts = [
+  {
+    vi: "Đường dây nóng Ngày Mai (Hỗ trợ người trầm cảm, khủng hoảng tâm lý)",
+    en: "Ngày Mai Hotline (Support for depression and psychological crises)",
+    display: "096 306 1414",
+    phone: "0963061414",
+  },
+  {
+    vi: "Tổng đài Quốc gia Bảo vệ Trẻ em (Tư vấn tâm lý miễn phí 24/7)",
+    en: "National Child Protection Hotline (Free psychological counseling, 24/7)",
+    display: "111",
+    phone: "111",
+  },
+  {
+    vi: "Đường dây nóng Sức khỏe Tâm thần (Bệnh viện Bạch Mai)",
+    en: "Mental Health Hotline (Bạch Mai Hospital)",
+    display: "098 208 1185",
+    phone: "0982081185",
+  },
+  {
+    vi: "Cấp cứu Y tế khẩn cấp toàn quốc",
+    en: "Nationwide emergency medical service",
+    display: "115",
+    phone: "115",
+  },
+] as const;
 export const gaps = {
   vi: {
     title: "NHỮNG KHOẢNG TRỐNG HIỆN TẠI",
