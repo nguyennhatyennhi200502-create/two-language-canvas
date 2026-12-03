@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Public website architecture
+- Keep public content in typed bilingual data and shared editorial blocks, with distinct TanStack content routes; this preserves translations and consistent page navigation.
+- Provide language state in the root layout, defaulting to Vietnamese without browser-storage initialization; this keeps SSR hydration consistent and language selection intact during navigation.
+- Gate course registration through explicit approval state; proposed offerings must not render enrollment or payment controls.

@@ -1,0 +1,5 @@
+# Website delivery
+- [x] Build bilingual public pages and precise gaps section from supplied briefs.
+- [x] Verify language switching, navigation, framework, proposed course and mobile layout.
+- [ ] Publish verified contact information — awaiting the owner's email.
+- [ ] Activate enrollment and managed content — awaiting approved course facts, legal policies and launch scope; not part of this public-page draft.
