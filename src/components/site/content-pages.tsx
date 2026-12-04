@@ -30,6 +30,7 @@ export function AboutPage() {
           "Life Skills & Human Development Education brings life skills and human development together, placing learner autonomy at the center.",
         )}
       />
+      <PhilosophySection />
       <ContentSection>
         <div className="two-columns">
           <div className="reading">
@@ -52,7 +53,6 @@ export function AboutPage() {
           </div>
         </div>
       </ContentSection>
-      <PhilosophySection />
       <ContentSection>
         <SectionHeading
           label={t("Triết lý giáo dục", "Educational philosophy")}

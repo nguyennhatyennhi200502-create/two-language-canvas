@@ -132,6 +132,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <div className="footer-col">
               <h3>{t("Khám phá", "Explore")}</h3>
               <Link to="/about">{t("Về chúng tôi", "About us")}</Link>
+              <Link to="/philosophy">{t("Nền tảng triết lý", "Foundational philosophy")}</Link>
               <Link to="/framework">{t("Khung năng lực", "Our framework")}</Link>
               <Link to="/framework/life-skills">Life Skills</Link>
               <Link to="/framework/human-development">Human Development</Link>

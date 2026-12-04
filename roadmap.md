@@ -3,3 +3,5 @@
 - [x] Verify language switching, navigation, framework, proposed course and mobile layout.
 - [ ] Publish verified contact information — awaiting the owner's email.
 - [ ] Activate enrollment and managed content — awaiting approved course facts, legal policies and launch scope; not part of this public-page draft.
+
+- [x] Highlight the two foundational philosophy layers on the homepage and publish the supplied philosophy text in Vietnamese and English.

@@ -304,6 +304,7 @@ export const navItems = [
   { to: "/courses", vi: "Khóa học", en: "Courses" },
   { to: "/knowledge", vi: "Tri thức", en: "Knowledge" },
   { to: "/community", vi: "Cộng đồng", en: "Community" },
+  { to: "/philosophy", vi: "Triết lý", en: "Philosophy" },
 ] as const;
 export function pageHead(title: string, description: string) {
   return {

@@ -62,6 +62,11 @@ function Index() {
                 </Link>
               </Button>
             </div>
+            <Link to="/philosophy" className="hero-foundation-link">
+              <span>{t("Nền tảng triết lý", "Foundational philosophy")}</span>
+              <strong>Genius · Human Development · Synarchy</strong>
+              <ArrowUpRight size={16} />
+            </Link>
           </div>
           <ConceptVisual />
         </div>
@@ -77,6 +82,7 @@ function Index() {
           </a>
         </div>
       </section>
+      <PhilosophySection />
       <GapsSection />
       <section className="statement-band">
         <div className="container">
@@ -103,7 +109,6 @@ function Index() {
           </div>
         </div>
       </section>
-      <PhilosophySection />
       <FrameworkSection />
       <section className="section container approach-layout">
         <div>

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { gaps, philosophies, navItems } from "@/lib/site-content";
 import { useLanguage } from "./language";
 import reflection from "@/assets/reflection-study.jpg.asset.json";
+export { PhilosophyFoundation as PhilosophySection } from "./philosophy";
 export function SectionHeading({
   label,
   title,
@@ -124,49 +125,6 @@ export function ConceptVisual() {
         </span>
       </div>
     </div>
-  );
-}
-export function PhilosophySection() {
-  const { t } = useLanguage();
-  return (
-    <section className="section container">
-      <SectionHeading
-        label={t("Nền tảng triết lý", "Our philosophical foundation")}
-        title={t(
-          "Mỗi người có một cách riêng để trở thành chính mình.",
-          "Every human has a unique way of becoming.",
-        )}
-        index="03"
-      />
-      <div className="two-columns">
-        <div className="concept-block">
-          <span className="concept-number">01 / {t("TÍNH ĐỘC NHẤT", "UNIQUENESS")}</span>
-          <h3>Genius</h3>
-          <p>
-            {t(
-              "Tính độc nhất và tiềm năng riêng của mỗi người. Không phải một chỉ số IQ, một tài năng đơn lẻ hay một nghề nghiệp — mà là cách riêng để mỗi người phát triển.",
-              "The uniqueness and potential of each person. Not an IQ score, a single talent or a profession — but an individual way of becoming.",
-            )}
-          </p>
-        </div>
-        <div className="concept-block">
-          <span className="concept-number">02 / {t("SỰ CỘNG HƯỞNG", "INTEGRATION")}</span>
-          <h3>Synergy</h3>
-          <p>
-            {t(
-              "Sự cộng hưởng giữa các chiều kích bên trong con người. Không phải trạng thái hoàn hảo, mà là sự kết nối để phát triển một cách toàn diện và bền vững.",
-              "The integration of the dimensions within a person. Not a state of perfection, but connection that supports whole and sustainable development.",
-            )}
-          </p>
-        </div>
-      </div>
-      <p className="section-footnote">
-        {t(
-          "Genius và Synergy là các khái niệm triết lý, không phải năng lực độc lập để chấm điểm.",
-          "Genius and Synergy are philosophical concepts, not independent competencies to score.",
-        )}
-      </p>
-    </section>
   );
 }
 export function DraftNotice() {
@@ -317,12 +275,12 @@ export function Resources() {
       ),
     },
     {
-      to: navItems[0].to,
+      to: "/philosophy" as const,
       category: t("TRIẾT LÝ", "PHILOSOPHY"),
       title: t("Mỗi người có một cách riêng để phát triển", "An individual way of becoming"),
       copy: t(
-        "Tìm hiểu Genius, Synergy và góc nhìn lấy con người làm trung tâm.",
-        "Discover Genius, Synergy and a human-centered perspective.",
+        "Tìm hiểu Genius, Synarchy và hai tầng triết lý phát triển con người.",
+        "Discover Genius, Synarchy and the two layers of human development philosophy.",
       ),
     },
     {

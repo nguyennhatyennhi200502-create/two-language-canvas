@@ -18,6 +18,7 @@ import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as FrameworkRouteImport } from './routes/framework'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
 import { Route as LearningRouteImport } from './routes/learning'
+import { Route as PhilosophyRouteImport } from './routes/philosophy'
 import { Route as CoursesUnderstandingYourselfRouteImport } from './routes/courses_.understanding-yourself'
 import { Route as FrameworkHumanDevelopmentRouteImport } from './routes/framework_.human-development'
 import { Route as FrameworkLifeSkillsRouteImport } from './routes/framework_.life-skills'
@@ -67,6 +68,11 @@ const LearningRoute = LearningRouteImport.update({
   path: '/learning',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PhilosophyRoute = PhilosophyRouteImport.update({
+  id: '/philosophy',
+  path: '/philosophy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CoursesUnderstandingYourselfRoute =
   CoursesUnderstandingYourselfRouteImport.update({
     id: '/courses_/understanding-yourself',
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/framework': typeof FrameworkRoute
   '/knowledge': typeof KnowledgeRoute
   '/learning': typeof LearningRoute
+  '/philosophy': typeof PhilosophyRoute
   '/courses/understanding-yourself': typeof CoursesUnderstandingYourselfRoute
   '/framework/human-development': typeof FrameworkHumanDevelopmentRoute
   '/framework/life-skills': typeof FrameworkLifeSkillsRoute
@@ -109,6 +116,7 @@ export interface FileRoutesByTo {
   '/framework': typeof FrameworkRoute
   '/knowledge': typeof KnowledgeRoute
   '/learning': typeof LearningRoute
+  '/philosophy': typeof PhilosophyRoute
   '/courses/understanding-yourself': typeof CoursesUnderstandingYourselfRoute
   '/framework/human-development': typeof FrameworkHumanDevelopmentRoute
   '/framework/life-skills': typeof FrameworkLifeSkillsRoute
@@ -124,6 +132,7 @@ export interface FileRoutesById {
   '/framework': typeof FrameworkRoute
   '/knowledge': typeof KnowledgeRoute
   '/learning': typeof LearningRoute
+  '/philosophy': typeof PhilosophyRoute
   '/courses_/understanding-yourself': typeof CoursesUnderstandingYourselfRoute
   '/framework_/human-development': typeof FrameworkHumanDevelopmentRoute
   '/framework_/life-skills': typeof FrameworkLifeSkillsRoute
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
     | '/framework'
     | '/knowledge'
     | '/learning'
+    | '/philosophy'
     | '/courses/understanding-yourself'
     | '/framework/human-development'
     | '/framework/life-skills'
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
     | '/framework'
     | '/knowledge'
     | '/learning'
+    | '/philosophy'
     | '/courses/understanding-yourself'
     | '/framework/human-development'
     | '/framework/life-skills'
@@ -168,6 +179,7 @@ export interface FileRouteTypes {
     | '/framework'
     | '/knowledge'
     | '/learning'
+    | '/philosophy'
     | '/courses_/understanding-yourself'
     | '/framework_/human-development'
     | '/framework_/life-skills'
@@ -183,6 +195,7 @@ export interface RootRouteChildren {
   FrameworkRoute: typeof FrameworkRoute
   KnowledgeRoute: typeof KnowledgeRoute
   LearningRoute: typeof LearningRoute
+  PhilosophyRoute: typeof PhilosophyRoute
   CoursesUnderstandingYourselfRoute: typeof CoursesUnderstandingYourselfRoute
   FrameworkHumanDevelopmentRoute: typeof FrameworkHumanDevelopmentRoute
   FrameworkLifeSkillsRoute: typeof FrameworkLifeSkillsRoute
@@ -253,6 +266,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearningRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/philosophy': {
+      id: '/philosophy'
+      path: '/philosophy'
+      fullPath: '/philosophy'
+      preLoaderRoute: typeof PhilosophyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/courses_/understanding-yourself': {
       id: '/courses_/understanding-yourself'
       path: '/courses/understanding-yourself'
@@ -287,6 +307,7 @@ const rootRouteChildren: RootRouteChildren = {
   FrameworkRoute: FrameworkRoute,
   KnowledgeRoute: KnowledgeRoute,
   LearningRoute: LearningRoute,
+  PhilosophyRoute: PhilosophyRoute,
   CoursesUnderstandingYourselfRoute: CoursesUnderstandingYourselfRoute,
   FrameworkHumanDevelopmentRoute: FrameworkHumanDevelopmentRoute,
   FrameworkLifeSkillsRoute: FrameworkLifeSkillsRoute,
